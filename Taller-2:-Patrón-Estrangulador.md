@@ -16,7 +16,7 @@ Se evaluaron los módulos del sistema usando tres criterios:
  
 | Módulo | Frecuencia de cambio | Consumo de recursos | Acoplamiento BD |
 |--------|---------------------|--------------------|--------------------|
-| **Cálculo de cotización** (`ReservaBuilder.build()`) | Alta — las reglas de negocio (precio mínimo, duración mínima) cambian con frecuencia | Alto — ejecutado en cada intento de reserva antes de confirmar | **Bajo** — lógica puramente matemática, sin consultas a BD ✅ |
+| **Cálculo de cotización** (`ReservaBuilder.build()`) | Alta — las reglas de negocio (precio mínimo, duración mínima) cambian con frecuencia | Alto — ejecutado en cada intento de reserva antes de confirmar | **Bajo** — lógica puramente matemática, sin consultas a BD |
 | Crear reserva (`ReservaService`) | Media — flujo estable pero con lógica transaccional | Medio — involucra varias escrituras en BD | Alto — depende de `Estudiante`, `Alojamiento`, `Reserva` |
 | Listar alojamientos (`ListarAlojamientosDisponiblesAPIView`) | Baja — raramente cambia | Bajo — simple SELECT | Alto — acoplado al ORM de Django |
 | Notificaciones (`NotificadorFactory`) | Alta — canal de notificación puede cambiar (email, SMS, push) | Medio — llamadas externas bloqueantes | Bajo — no accede a BD directamente |
